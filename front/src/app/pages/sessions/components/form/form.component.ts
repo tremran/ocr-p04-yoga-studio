@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,6 +9,7 @@ import { Session } from '../../../../core/models/session.interface';
 import { SessionApiService } from '../../../../core/service/session-api.service';
 import { MaterialModule } from "../../../../shared/material.module";
 import { CommonModule } from "@angular/common";
+import { Subject, tap } from 'rxjs';
 
 @Component({
   selector: 'app-form',
@@ -16,6 +18,7 @@ import { CommonModule } from "@angular/common";
   styleUrls: ['./form.component.scss']
 })
 export class FormComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
   private matSnackBar = inject(MatSnackBar);
@@ -37,9 +40,12 @@ export class FormComponent implements OnInit {
     if (url.includes('update')) {
       this.onUpdate = true;
       this.id = this.route.snapshot.paramMap.get('id')!;
-      this.sessionApiService
-        .detail(this.id)
-        .subscribe((session: Session) => this.initForm(session));
+      this.sessionApiService.detail(this.id)
+        .pipe(
+          takeUntilDestroyed(this.destroyRef),
+          tap((session: Session) => this.initForm(session))
+        )
+        .subscribe();
     } else {
       this.initForm();
     }
@@ -51,11 +57,19 @@ export class FormComponent implements OnInit {
     if (!this.onUpdate) {
       this.sessionApiService
         .create(session)
-        .subscribe((_: Session) => this.exitPage('Session created !'));
+        .pipe(
+          takeUntilDestroyed(this.destroyRef),
+          tap((_: Session) => {this.exitPage('Session created !')})
+        )
+        .subscribe();
     } else {
       this.sessionApiService
         .update(this.id!, session)
-        .subscribe((_: Session) => this.exitPage('Session updated !'));
+        .pipe(
+          takeUntilDestroyed(this.destroyRef),  
+          tap((_: Session) => {this.exitPage('Session updated !')})
+        )
+        .subscribe();
     }
   }
 
