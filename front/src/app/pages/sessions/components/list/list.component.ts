@@ -7,10 +7,11 @@ import { SessionApiService } from '../../../../core/service/session-api.service'
 import { MaterialModule } from "../../../../shared/material.module";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
+import { A11yModule } from "@angular/cdk/a11y";
 
 @Component({
   selector: 'app-list',
-  imports: [CommonModule, MaterialModule, RouterModule],
+  imports: [CommonModule, MaterialModule, RouterModule, A11yModule],
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss']
 })
