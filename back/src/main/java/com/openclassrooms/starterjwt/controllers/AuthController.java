@@ -41,18 +41,14 @@ public class AuthController {
         UserDetailsImpl userDetails = authService.authenticate(loginRequest.getEmail(), loginRequest.getPassword());
         
         String jwt = jwtUtils.generateJwtToken(SecurityContextHolder.getContext().getAuthentication());
-        boolean isAdmin = false;
-        User user = this.userService.findByEmail(userDetails.getUsername());
-        if (user != null) {
-            isAdmin = user.isAdmin();
-        }
-
+        User user = this.userService.findByEmail(userDetails.getUsername());    
+    
         return ResponseEntity.ok(new JwtResponse(jwt,
                 userDetails.getId(),
                 userDetails.getUsername(),
                 userDetails.getFirstName(),
                 userDetails.getLastName(),
-                isAdmin));
+                user.isAdmin()));
     }
 
     @PostMapping("/register")

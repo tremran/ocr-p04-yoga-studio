@@ -3,6 +3,7 @@ package com.openclassrooms.starterjwt.exception;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -25,6 +26,10 @@ public class GlobalExceptionHandler {
         }
 
         // auth errors
+        if (exception instanceof AuthorizationDeniedException) {
+            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
+            errorDetail.setProperty("description", "Vous n'êtes pas autorisé à effectuer cette action");
+        }
         if (exception instanceof BadCredentialsException) {
             errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
             errorDetail.setProperty("description", "Le nom d'utilisateur ou le mot de passe est incorrect");
