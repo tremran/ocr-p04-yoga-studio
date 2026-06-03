@@ -19,4 +19,17 @@ public class UserService {
     public User findById(Long id) {
         return this.userRepository.findById(id).orElse(null);
     }
+
+    public User findByEmail(String email) {
+        return this.userRepository.findByEmail(email).orElse(null);
+    }
+
+    public boolean emailExists(String email) {
+        return this.userRepository.existsByEmail(email);
+    }
+
+    public User save(String email, String lastName, String firstName, String password) {
+        User user = new User(email, lastName, firstName, password, false);
+        return this.userRepository.save(user);
+    }
 }
