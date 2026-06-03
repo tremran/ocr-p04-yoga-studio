@@ -41,7 +41,8 @@ public class GlobalExceptionHandler {
         }
         // unknown error
         if (errorDetail == null) {
-            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
+            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Internal error");
+            log.error(exception.getMessage());
             errorDetail.setProperty("description", "Erreur interne du serveur.");
         }
 
