@@ -1,0 +1,44 @@
+package com.openclassrooms.starterjwt.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleSecurityException(Exception exception) {
+        ProblemDetail errorDetail = null;
+
+        // TODO send this stack trace to an observability tool
+        // exception.printStackTrace();
+
+        // validation errors
+        if (exception instanceof NumberFormatException) {
+            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+            errorDetail.setProperty("description", "Le format du nombre est incorrect");
+        }
+
+        // auth errors
+        if (exception instanceof BadCredentialsException) {
+            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
+            errorDetail.setProperty("description", "Le nom d'utilisateur ou le mot de passe est incorrect");
+        }
+        // unknown error
+        if (errorDetail == null) {
+            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
+            errorDetail.setProperty("description", "Erreur interne du serveur.");
+        }
+
+        if (errorDetail.getProperties().containsKey("description")) {
+            log.error(errorDetail.getProperties().get("description").toString());
+        }
+
+        return errorDetail;
+    }
+}
