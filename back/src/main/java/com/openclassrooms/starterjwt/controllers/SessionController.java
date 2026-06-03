@@ -37,10 +37,6 @@ public class SessionController {
     public ResponseEntity<?> findById(@PathVariable("id") String id) {
         Session session = this.sessionService.getById(Long.valueOf(id));
 
-        if (session == null) {
-            return ResponseEntity.notFound().build();
-        }
-
         return ResponseEntity.ok().body(this.sessionMapper.toDto(session));
     }
 
@@ -53,11 +49,8 @@ public class SessionController {
 
     @PostMapping()
     public ResponseEntity<?> create(@Valid @RequestBody SessionDto sessionDto) {
-        log.info(sessionDto);
-
         Session session = this.sessionService.create(this.sessionMapper.toEntity(sessionDto));
 
-        log.info(session);
         return ResponseEntity.ok().body(this.sessionMapper.toDto(session));
     }
 
@@ -70,13 +63,7 @@ public class SessionController {
 
     @DeleteMapping("{id}")
     public ResponseEntity<?> save(@PathVariable("id") String id) {
-        Session session = this.sessionService.getById(Long.valueOf(id));
-
-        if (session == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        this.sessionService.delete(Long.parseLong(id));
+        this.sessionService.delete(Long.valueOf(id));
         return ResponseEntity.ok().build();
     }
 

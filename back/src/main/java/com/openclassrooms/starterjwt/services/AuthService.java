@@ -13,7 +13,6 @@ import com.openclassrooms.starterjwt.security.services.UserDetailsImpl;
 public class AuthService {
     @Autowired
     private AuthenticationManager authenticationManager;
-    @Autowired
 
     public UserDetailsImpl authenticate(String email, String password) {
 
