@@ -1,4 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -6,6 +6,8 @@ import { expect } from '@jest/globals';
 import { SessionService } from 'src/app/core/service/session.service';
 
 import { ListComponent } from './list.component';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { ActivatedRoute } from '@angular/router';
 
 describe('ListComponent', () => {
   let component: ListComponent;
@@ -15,13 +17,20 @@ describe('ListComponent', () => {
     sessionInformation: {
       admin: true
     }
-  }
+  };
+  const mockActivatedRoute = {
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ListComponent],
-      imports: [HttpClientModule, MatCardModule, MatIconModule],
-      providers: [{ provide: SessionService, useValue: mockSessionService }]
+      declarations: [],
+      imports: [ListComponent, MatCardModule, MatIconModule],
+      providers: [
+        { provide: SessionService, useValue: mockSessionService },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ]
     })
       .compileComponents();
 

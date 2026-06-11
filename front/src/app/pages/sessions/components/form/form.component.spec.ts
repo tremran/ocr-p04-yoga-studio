@@ -1,4 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {  ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -15,7 +15,7 @@ import { SessionApiService } from '../../../../core/service/session-api.service'
 
 import { FormComponent } from './form.component';
 
-describe('FormComponent', () => {
+describe('FormComponent as admin', () => {
   let component: FormComponent;
   let fixture: ComponentFixture<FormComponent>;
 
@@ -29,6 +29,7 @@ describe('FormComponent', () => {
     await TestBed.configureTestingModule({
 
       imports: [
+        FormComponent,
         RouterTestingModule,
         HttpClientModule,
         MatCardModule,
@@ -44,7 +45,7 @@ describe('FormComponent', () => {
         { provide: SessionService, useValue: mockSessionService },
         SessionApiService
       ],
-      declarations: [FormComponent]
+      declarations: []
     })
       .compileComponents();
 
@@ -57,3 +58,5 @@ describe('FormComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+
+

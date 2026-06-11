@@ -1,4 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -7,6 +7,7 @@ import { expect } from '@jest/globals';
 import { SessionService } from '../../../../core/service/session.service';
 
 import { DetailComponent } from './detail.component';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 
 describe('DetailComponent', () => {
@@ -24,13 +25,17 @@ describe('DetailComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
+        DetailComponent,
         RouterTestingModule,
-        HttpClientModule,
         MatSnackBarModule,
         ReactiveFormsModule
       ],
-      declarations: [DetailComponent],
-      providers: [{ provide: SessionService, useValue: mockSessionService }],
+      declarations: [],
+      providers: [
+        { provide: SessionService, useValue: mockSessionService },
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ],
     })
       .compileComponents();
       service = TestBed.inject(SessionService);
