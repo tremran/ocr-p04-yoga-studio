@@ -4,8 +4,8 @@
     @if($isLogged() | async) {
       <div>
         <span routerLink="sessions" class="link">Sessions</span>
-        <span routerLink="me" class="link">Account</span>
-        <span (click)="logout()" class="link">Logout</span>
+        <span data-testid="nav__account-link" routerLink="me" class="link">Account</span>
+        <span data-testid="nav__logout-link" (click)="logout()" class="link">Logout</span>
       </div>
     } @else {
       <div>

@@ -11,19 +11,19 @@
         </div>
         <div>
           @if(isAdmin) {
-            <button mat-raised-button color="warn" (click)="delete()">
+            <button data-testid="session-detail__delete-button" mat-raised-button color="warn" (click)="delete()">
               <mat-icon>delete</mat-icon>
               <span class="ml1">Delete</span>
             </button>
           } @else {
             <div>
               @if(isParticipate) {
-                <button mat-raised-button color="warn" (click)="unParticipate()">
+                <button data-testid="session-detail__cancel-button" mat-raised-button color="warn" (click)="unParticipate()">
                   <mat-icon>person_remove</mat-icon>
                   <span class="ml1">Do not participate</span>
                 </button>
               } @else {
-                <button mat-raised-button color="primary" (click)="participate()">
+                <button data-testid="session-detail__participate-button" mat-raised-button color="primary" (click)="participate()">
                   <mat-icon>person_add</mat-icon>
                   <span class="ml1">Participate</span>
                 </button>
