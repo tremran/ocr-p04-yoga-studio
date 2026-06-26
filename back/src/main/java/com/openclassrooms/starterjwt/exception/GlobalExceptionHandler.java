@@ -4,6 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authorization.AuthorizationDeniedException;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -24,6 +27,22 @@ public class GlobalExceptionHandler {
             errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
             errorDetail.setProperty("description", "Le format du nombre est incorrect");
         }
+        if (exception instanceof MethodArgumentNotValidException)
+        {
+            MethodArgumentNotValidException argumentNotValidException = (MethodArgumentNotValidException) exception;
+
+            log.error(exception.getClass().getCanonicalName());
+            String message = "";
+            log.error(argumentNotValidException.getDetailMessageArguments().toString());
+            log.error(String.valueOf(argumentNotValidException.getDetailMessageArguments().length));
+            for (ObjectError error: argumentNotValidException.getBindingResult().getAllErrors())
+            {
+                FieldError fieldError = (FieldError) error;
+                message = message + fieldError.getField() + " - " + error.getDefaultMessage() + "\r\n";
+            }
+            errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, message);
+            errorDetail.setProperty("description", "Une erreur de validation s'est produite");    
+        }
 
         // auth errors
         if (exception instanceof AuthorizationDeniedException) {
@@ -42,6 +61,7 @@ public class GlobalExceptionHandler {
         // unknown error
         if (errorDetail == null) {
             errorDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Internal error");
+            log.error(exception.getClass().getCanonicalName());
             log.error(exception.getMessage());
             errorDetail.setProperty("description", "Erreur interne du serveur.");
         }
