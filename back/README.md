@@ -16,7 +16,9 @@ Backend de l'application Yoga App !.
     -> Maven 3.9.3 (https://archive.apache.org/dist/maven/maven-3/3.9.3/binaries/) ou plus
 
 ## Démarrage du back
-Pour démarrer le back, il :
+
+Pour démarrer le back :
+
 - démarrer Docker-Desktop sur votre poste de travail local.
 - lancer une console, se placer à la racine du projet et exécuter la commande Maven :
 ```
@@ -133,3 +135,24 @@ Importez la collection Postman
 La documentation de Postman se trouve ici :
 
 https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#importing-data-into-postman
+
+
+## Tests
+
+Pour exécuter les tests
+
+```bash
+# lance les tests
+mvn test
+# génère le rapport de code coverage
+mvn jacoco:report
+
+# vérifie le code coverage
+mvn jacoco:check
+
+# ouvrir le rapport
+xdg-open target/site/jacoco/index.html
+
+# ou vérification en ligne de commande
+awk -F, 'NR>1 {im+=$4;ic+=$5;lm+=$8;lc+=$9} END {printf "INSTRUCTIONS: missed=%d covered=%d coverage=%.2f%%\nLINES: missed=%d covered=%d coverage=%.2f%%\n", im, ic, ic/(im+ic)*100, lm, lc, lc/(lm+lc)*100}' target/site/jacoco/jacoco.csv
+```

@@ -1,0 +1,27 @@
+oc:
+  app:
+    jwtExpirationMs: 86400000
+    jwtSecret: ${TOKEN_SECRET}
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    username: test
+    password: test
+    url: jdbc:h2:mem://db-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  application:
+    name: back-test
+logging:
+  level:
+    org:
+      hibernate:
+        type: info
+      springframework:
+        web:
+          filter:
+            CommonsRequestLoggingFilter: info
+    com:
+      openclassrooms: info

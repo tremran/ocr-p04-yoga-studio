@@ -35,6 +35,10 @@ public class UserController {
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
 
         User user = this.userService.findById(Long.valueOf(id));
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+
         authService.checkCanDeleteUser(user.getEmail());
         this.userService.delete(Long.parseLong(id));
         return ResponseEntity.ok().build();
