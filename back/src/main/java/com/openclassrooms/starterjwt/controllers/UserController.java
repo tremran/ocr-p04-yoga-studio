@@ -3,6 +3,7 @@ package com.openclassrooms.starterjwt.controllers;
 import com.openclassrooms.starterjwt.mapper.UserMapper;
 import com.openclassrooms.starterjwt.models.User;
 import com.openclassrooms.starterjwt.services.AuthService;
+import com.openclassrooms.starterjwt.services.SessionService;
 import com.openclassrooms.starterjwt.services.UserService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,8 @@ public class UserController {
     @Autowired
     private UserService userService;
     @Autowired
+    private SessionService sessionService;
+    @Autowired
     private AuthService authService;
 
 
@@ -34,13 +37,15 @@ public class UserController {
     @DeleteMapping("{id}")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
 
+
         User user = this.userService.findById(Long.valueOf(id));
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
-
+       
         authService.checkCanDeleteUser(user.getEmail());
-        this.userService.delete(Long.parseLong(id));
+        this.sessionService.noLongerParticipateByUserId(user.getId());
+        this.userService.delete(user.getId());
         return ResponseEntity.ok().build();
     }
 }

@@ -80,4 +80,13 @@ public class SessionService {
 
         this.sessionRepository.save(session);
     }
+    public void noLongerParticipateByUserId(Long userId) {
+        Iterable<Session> sessionList = sessionRepository.findByUserId(userId);
+        for (Session currentSession: sessionList)
+        {
+            currentSession.setUsers(currentSession.getUsers().stream().filter(user -> !user.getId().equals(userId)).collect(Collectors.toList()));
+            this.sessionRepository.save(currentSession);
+        }
+
+    }
 }

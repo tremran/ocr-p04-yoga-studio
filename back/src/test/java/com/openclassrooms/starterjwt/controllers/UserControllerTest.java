@@ -5,6 +5,7 @@ import com.openclassrooms.starterjwt.dto.UserDto;
 import com.openclassrooms.starterjwt.mapper.UserMapper;
 import com.openclassrooms.starterjwt.models.User;
 import com.openclassrooms.starterjwt.services.AuthService;
+import com.openclassrooms.starterjwt.services.SessionService;
 import com.openclassrooms.starterjwt.services.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,6 +35,9 @@ public class UserControllerTest {
     private UserService userService;
 
     @Mock
+    private SessionService sessionService;
+
+    @Mock
     private AuthService authService;
 
     private final ObjectMapper mapper = new ObjectMapper();
@@ -44,6 +48,7 @@ public class UserControllerTest {
         ReflectionTestUtils.setField(controller, "userMapper", userMapper);
         ReflectionTestUtils.setField(controller, "userService", userService);
         ReflectionTestUtils.setField(controller, "authService", authService);
+        ReflectionTestUtils.setField(controller, "sessionService", sessionService);
 
         this.mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
     }
@@ -84,5 +89,6 @@ public class UserControllerTest {
 
         verify(authService, times(1)).checkCanDeleteUser(user.getEmail());
         verify(userService, times(1)).delete(2L);
+        verify(sessionService, times(1)).noLongerParticipateByUserId(2L);
     }
 }
