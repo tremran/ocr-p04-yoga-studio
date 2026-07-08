@@ -1,17 +1,20 @@
 oc:
   app:
     jwtExpirationMs: 86400000
-    jwtSecret: ${TOKEN_SECRET}
+    jwtSecret: test-secret
 spring:
   datasource:
     driver-class-name: org.h2.Driver
     username: test
     password: test
-    url: jdbc:h2:mem://db-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    url: jdbc:h2:mem:db-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
   jpa:
     hibernate:
       ddl-auto: create-drop
     show-sql: false
+  sql:
+    init:
+      mode: never
   application:
     name: back-test
 logging:
