@@ -52,8 +52,13 @@ npm run test
 ```bash
 # get in back folder
 cd back
-# launch tests
+# launch unit tests
 mvn test
+# launch integration tests
+mvn -Dtest=*IT test
+# launch unit and integration tests
+mvn -Dtest=*IT,*Test test
+
 # generate code coverage
 mvn jacoco:report
 
