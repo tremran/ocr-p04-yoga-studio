@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -21,6 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 @DisplayName("TeacherController - Integration Tests (mocked services)")
 public class TeacherControllerIT {
 
@@ -34,6 +37,7 @@ public class TeacherControllerIT {
     private TeacherMapper teacherMapper;
 
     @Test
+    @WithMockUser
     void getById_returnsDto() throws Exception {
         Teacher teacher = new Teacher();
         teacher.setId(1L);
@@ -47,6 +51,7 @@ public class TeacherControllerIT {
     }
 
     @Test
+    @WithMockUser
     void findAll_returnsList() throws Exception {
         when(teacherService.findAll()).thenReturn(Collections.emptyList());
         when(teacherMapper.toDto(Collections.emptyList())).thenReturn(Collections.emptyList());
